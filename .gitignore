@@ -1,0 +1,10 @@
+cat << 'EOF' > .gitignore
+# Never commit full datasets or local secrets
+data/*.parquet
+data/*.csv
+!data/sample_*
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+EOF
