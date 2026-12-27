@@ -1,0 +1,15 @@
+{
+  "status": "PASSED",
+  "zones_rows": 265,
+  "before": {
+    "rows": 20000,
+    "null_PULocationID": 0,
+    "invalid_total_amount": 571,
+    "invalid_timestamps": 0
+  },
+  "after": {
+    "rows": 19429,
+    "rejected_rows": 571,
+    "rejection_rate": 0.0285
+  }
+}
