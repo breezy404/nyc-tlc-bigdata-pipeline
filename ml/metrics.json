@@ -1,0 +1,17 @@
+{
+  "baseline_lag1": {
+    "rmse": 1292.5042,
+    "mae": 658.0
+  },
+  "random_forest": {
+    "rmse": 1775.16,
+    "mae": 1195.2761
+  },
+  "gbt": {
+    "rmse": 1778.6916,
+    "mae": 853.0284
+  },
+  "best_model": "random_forest",
+  "train_rows": 16,
+  "test_rows": 7
+}
