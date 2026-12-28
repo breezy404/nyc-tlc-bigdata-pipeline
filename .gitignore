@@ -11,3 +11,6 @@ EOF     lakehouse/
 spark-warehouse/
 /tmp/
 lakehouse/
+.venv/
+__pycache__/
+*.pyc

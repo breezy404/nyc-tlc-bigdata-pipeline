@@ -1,0 +1,20 @@
+== Parsed Logical Plan ==
+'Filter ('PULocationID = 132)
++- Project [PULocationID#7, DOLocationID#8, total_amount#16, cbd_congestion_fee#19]
+   +- Relation [VendorID#0,tpep_pickup_datetime#1,tpep_dropoff_datetime#2,passenger_count#3,trip_distance#4,RatecodeID#5,store_and_fwd_flag#6,PULocationID#7,DOLocationID#8,payment_type#9L,fare_amount#10,extra#11,mta_tax#12,tip_amount#13,tolls_amount#14,improvement_surcharge#15,total_amount#16,congestion_surcharge#17,Airport_fee#18,cbd_congestion_fee#19] parquet
+
+== Analyzed Logical Plan ==
+PULocationID: int, DOLocationID: int, total_amount: double, cbd_congestion_fee: double
+Filter (PULocationID#7 = 132)
++- Project [PULocationID#7, DOLocationID#8, total_amount#16, cbd_congestion_fee#19]
+   +- Relation [VendorID#0,tpep_pickup_datetime#1,tpep_dropoff_datetime#2,passenger_count#3,trip_distance#4,RatecodeID#5,store_and_fwd_flag#6,PULocationID#7,DOLocationID#8,payment_type#9L,fare_amount#10,extra#11,mta_tax#12,tip_amount#13,tolls_amount#14,improvement_surcharge#15,total_amount#16,congestion_surcharge#17,Airport_fee#18,cbd_congestion_fee#19] parquet
+
+== Optimized Logical Plan ==
+Project [PULocationID#7, DOLocationID#8, total_amount#16, cbd_congestion_fee#19]
++- Filter (isnotnull(PULocationID#7) AND (PULocationID#7 = 132))
+   +- Relation [VendorID#0,tpep_pickup_datetime#1,tpep_dropoff_datetime#2,passenger_count#3,trip_distance#4,RatecodeID#5,store_and_fwd_flag#6,PULocationID#7,DOLocationID#8,payment_type#9L,fare_amount#10,extra#11,mta_tax#12,tip_amount#13,tolls_amount#14,improvement_surcharge#15,total_amount#16,congestion_surcharge#17,Airport_fee#18,cbd_congestion_fee#19] parquet
+
+== Physical Plan ==
+*(1) Filter (isnotnull(PULocationID#7) AND (PULocationID#7 = 132))
++- *(1) ColumnarToRow
+   +- FileScan parquet [PULocationID#7,DOLocationID#8,total_amount#16,cbd_congestion_fee#19] Batched: true, DataFilters: [isnotnull(PULocationID#7), (PULocationID#7 = 132)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/opt/project/data/sample_yellow_taxi.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(PULocationID), EqualTo(PULocationID,132)], ReadSchema: struct<PULocationID:int,DOLocationID:int,total_amount:double,cbd_congestion_fee:double>
